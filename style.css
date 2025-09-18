@@ -1,0 +1,215 @@
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@700&display=swap");
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: "Tajawal", sans-serif;
+    direction: rtl;
+}
+
+body {
+    padding-bottom: 200px;
+    overflow-x: hidden;
+    background: linear-gradient(#0e87b3, #69fae6);
+}
+
+h2 {
+    position: relative;
+    margin-top: 20px;
+    text-align: center;
+    z-index: 10;
+    /* color: #000; */
+    color: #fff;
+    font-size: 30px;
+}
+
+.reverse {
+    direction: ltr;
+}
+
+.scroll-bar {
+    position: fixed;
+    width: 50%;
+    height: 4px;
+    background-color: red;
+    box-shadow: 0 0 10px white;
+    z-index: 100;
+}
+
+.icon {
+    position: absolute;
+    z-index: 1;
+    filter: blur(3px);
+}
+
+.div {
+    width: 100%;
+    min-height: 500px;
+    overflow: hidden;
+    color: #fff;
+    /* border-bottom: 1px solid #165cb1; */
+}
+
+/* الصور */
+.photo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: right;
+    padding: 0 15px;
+    margin-top: 30px;
+    min-height: 200px;
+    gap: 20px;
+    opacity: 0;
+    z-index: 10;
+
+    right: -30px;
+    transition: all 0.2s;
+}
+
+.photo.reverse {
+    right: 30px;
+}
+
+.photo.show {
+    right: 0px;
+    opacity: 1;
+}
+
+.photo h3 {
+    position: relative;
+    font-size: 15px;
+}
+
+.photo img:not(.icon) {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: max-content;
+    border-radius: 15px;
+    flex-shrink: 0;
+    filter: drop-shadow(2px 2px 3px #0e87b3)
+            drop-shadow(-2px -2px 3px #69fae6)!important;
+    z-index: 10;
+}
+
+/* الطبيب */
+.main {
+    position: relative;
+    /* background: linear-gradient(#0e87b3, #69fae6); */
+    height: 500px;
+}
+
+.main img.dna {
+    position: absolute;
+    transform: rotate(55deg);
+    top: -102px;
+    left: -189px;
+}
+
+.main img.heart {
+    position: absolute;
+    transform: rotate(328deg);
+    /* bottom: -155px; */
+    bottom: -69px;
+    right: -158px;
+}
+
+.main .doc-cont {
+    position: absolute;
+    top: 1px;
+    left: 33%;
+    width: 230px;
+    height: 400px;
+    border-radius: 500px;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.main .doc-cont .cont2 {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 230px;
+    height: 230px;
+    border-radius: 500px;
+    background: linear-gradient(#002eff, #36d8ff);
+}
+
+.main img.the-doctor {
+    position: absolute;
+    bottom: 0;
+    right: 10px;
+}
+
+.main h1 {
+    position: absolute;
+    top: 150px;
+    right: 20%;
+    font-size: 40px;
+    z-index: 10;
+}
+
+.main p {
+    position: absolute;
+    top: 270px;
+    right: 20%;
+    z-index: 10;
+}
+
+/* المكان */
+.place-photos, .certification {
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.place-photos img.tablet {
+    position: absolute;
+    transform: rotate(-25deg);
+    /* top: -84px; */
+    top: 93px;
+    right: -196px;
+}
+
+.place-photos img.tablet2 {
+    position: absolute;
+    transform: rotate(-50deg);
+    /* bottom: -184px; */
+    bottom: -53px;
+    left: -146px;
+}
+
+@media (max-width: 950px) {
+    .main {
+        height: 560px;
+    }
+
+    .doc-cont {
+        left: calc(50% - 115px)!important;
+    }
+
+    .main h1, .main p {
+        position: absolute;
+        top: 420px;
+        right: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .main p {
+        top: 485px;
+    }
+}
+
+/* الشهادات */
+.certification img.injection {
+    top: 10px;
+    right: -176px;
+}
+
+.certification img.stethoscope {
+    bottom: -26px;
+    left: -142px;
+    transform: rotate(55deg);
+}
