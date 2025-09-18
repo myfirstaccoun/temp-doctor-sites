@@ -42,12 +42,19 @@ h2 {
     filter: blur(3px);
 }
 
+.icon.location {
+    filter: blur(0);
+}
+
 .div {
     width: 100%;
-    min-height: 500px;
     overflow: hidden;
     color: #fff;
     /* border-bottom: 1px solid #165cb1; */
+}
+
+.div:not(.location-div) {
+    min-height: 500px;
 }
 
 /* الصور */
@@ -97,8 +104,12 @@ h2 {
 /* الطبيب */
 .main {
     position: relative;
-    /* background: linear-gradient(#0e87b3, #69fae6); */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     height: 500px;
+    padding: 30px 0;
 }
 
 .main img.dna {
@@ -117,11 +128,9 @@ h2 {
 }
 
 .main .doc-cont {
-    position: absolute;
-    top: 1px;
-    left: 33%;
+    position: relative;
     width: 230px;
-    height: 400px;
+    height: 440px;
     border-radius: 500px;
     overflow: hidden;
     z-index: 10;
@@ -144,17 +153,27 @@ h2 {
 }
 
 .main h1 {
-    position: absolute;
-    top: 150px;
-    right: 20%;
+    position: relative;
     font-size: 40px;
+    margin-bottom: 10px;
     z-index: 10;
 }
 
 .main p {
-    position: absolute;
+    position: relative;
+    /* position: absolute;
     top: 270px;
-    right: 20%;
+    right: 20%; */
+    z-index: 10;
+}
+
+.main .book {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #000;
+    border-radius: 15px;
+    box-shadow: 0 0 10px #fff;
+    cursor: pointer;
     z-index: 10;
 }
 
@@ -180,28 +199,6 @@ h2 {
     left: -146px;
 }
 
-@media (max-width: 950px) {
-    .main {
-        height: 560px;
-    }
-
-    .doc-cont {
-        left: calc(50% - 115px)!important;
-    }
-
-    .main h1, .main p {
-        position: absolute;
-        top: 420px;
-        right: 0;
-        width: 100%;
-        text-align: center;
-    }
-
-    .main p {
-        top: 485px;
-    }
-}
-
 /* الشهادات */
 .certification img.injection {
     top: 10px;
@@ -212,4 +209,53 @@ h2 {
     bottom: -26px;
     left: -142px;
     transform: rotate(55deg);
+}
+
+/* المكان */
+.location-div {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: right;
+    right: 5%;
+    width: calc(90% - 20px);
+    height: 80px;
+    border-radius: 20px;
+    background-color: #fff;
+    color: #000;
+    padding: 0 10px;
+    box-shadow: 0 0 10px #fff;
+}
+
+.location-div img.location {
+    position: relative;
+    width: 50px;
+}
+
+.location-div::after {
+    position: absolute;
+    filter: blur(10px);
+    top: 21px;
+    right: 21px;
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 500px;
+    border: 10px solid red;
+    animation: huge 2s infinite;
+}
+
+@keyframes huge {
+    0% {
+        width: 18px;
+        height: 18px;
+    }
+    
+    100% {
+        top: -1500px;
+        right: -1500px;
+        width: 3000px;
+        height: 3000px;
+    }
 }
